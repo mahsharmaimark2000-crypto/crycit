@@ -1,14 +1,22 @@
 
-// MOBILE NAVIGATION
+async function loadTemplate(id, path) {
+  const mount = document.getElementById(id);
+  if (!mount) return;
 
-const menuButton = document.querySelector(".menu-button");
-const navLinks = document.querySelector(".nav-links");
-const navItems = document.querySelectorAll(".nav-links a");
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Could not load ${path}`);
+  mount.innerHTML = await response.text();
+}
 
-if (menuButton && navLinks) {
+function setupMobileNavigation() {
+  const menuButton = document.querySelector(".menu-button");
+  const navLinks = document.querySelector(".nav-links");
+  const navItems = document.querySelectorAll(".nav-links a");
+
+  if (!menuButton || !navLinks) return;
+
   menuButton.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
-
     menuButton.classList.toggle("active", isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
@@ -30,58 +38,49 @@ if (menuButton && navLinks) {
   });
 }
 
-// SCROLL REVEAL ANIMATION
+async function initializeSite() {
+  await Promise.all([
+    loadTemplate("site-header", "./templates/header.html"),
+    loadTemplate("site-footer", "./templates/footer.html"),
+  ]);
 
-const revealElements = document.querySelectorAll(
-  ".hero-copy, .hero-art, .trust, .section-heading, .service-grid article, .featured-copy, .project-card, .cta, .footer"
-);
+  setupMobileNavigation();
 
-revealElements.forEach((element) => {
-  element.classList.add("reveal");
-});
+  document.querySelectorAll("[data-year]").forEach((element) => {
+    element.textContent = new Date().getFullYear();
+  });
 
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px"
-    }
+  const revealElements = document.querySelectorAll(
+    ".hero-copy, .hero-art, .trust, .section-heading, .service-grid article, .featured-copy, .project-card, .cta, .footer"
   );
 
-  revealElements.forEach((element) => {
-    observer.observe(element);
-  });
-} else {
-  revealElements.forEach((element) => {
-    element.classList.add("visible");
-  });
-}
+  revealElements.forEach((element) => element.classList.add("reveal"));
 
-// HEADER SCROLL EFFECT
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealElements.forEach((element) => observer.observe(element));
+  } else {
+    revealElements.forEach((element) => element.classList.add("visible"));
+  }
 
-const header = document.querySelector(".header");
-
-window.addEventListener("scroll", () => {
-  if (header) {
-    header.style.boxShadow =
-      window.scrollY > 30
+  const header = document.querySelector(".header");
+  window.addEventListener("scroll", () => {
+    if (header) {
+      header.style.boxShadow = window.scrollY > 30
         ? "0 8px 30px rgba(0,0,0,.2)"
         : "none";
-  }
-}, { passive: true });
-
-// CURRENT YEAR (IF FOOTER YEAR ELEMENT EXISTS)
-
-const yearElement = document.querySelector("[data-year]");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
+    }
+  }, { passive: true });
 }
+
+initializeSite().catch((error) => console.error(error));
