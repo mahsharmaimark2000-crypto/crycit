@@ -13,11 +13,13 @@ if (carousel) {
 
   const showSlide = (index) => {
     activeIndex = (index + slides.length) % slides.length;
-    track.style.transform = `translateX(-${activeIndex * 100}%)`;
+    track.style.transform = `translateX(-${activeIndex * (100 / slides.length)}%)`;
 
     slides.forEach((slide, slideIndex) => {
-      slide.hidden = slideIndex !== activeIndex;
-      slide.setAttribute("aria-hidden", String(slideIndex !== activeIndex));
+      const isInactive = slideIndex !== activeIndex;
+      slide.hidden = false;
+      slide.inert = isInactive;
+      slide.setAttribute("aria-hidden", String(isInactive));
     });
 
     dots.forEach((dot, dotIndex) => {
