@@ -8,6 +8,20 @@ async function loadTemplate(id, path) {
   mount.innerHTML = await response.text();
 }
 
+function getSiteRoot() {
+  return document.documentElement.dataset.siteRoot || "./";
+}
+
+function applyRootLinks() {
+  const root = getSiteRoot();
+  document.querySelectorAll("[data-root-link]").forEach((link) => {
+    link.setAttribute("href", `${root}${link.dataset.rootLink}`);
+  });
+  document.querySelectorAll("[data-root-template]").forEach((element) => {
+    element.dataset.templatePath = `${root}${element.dataset.rootTemplate}`;
+  });
+}
+
 function setupMobileNavigation() {
   const menuButton = document.querySelector(".menu-button");
   const navLinks = document.querySelector(".nav-links");
@@ -39,11 +53,13 @@ function setupMobileNavigation() {
 }
 
 async function initializeSite() {
+  const root = getSiteRoot();
   await Promise.all([
-    loadTemplate("site-header", "./templates/header.html"),
-    loadTemplate("site-footer", "./templates/footer.html"),
+    loadTemplate("site-header", `${root}templates/header.html`),
+    loadTemplate("site-footer", `${root}templates/footer.html`),
   ]);
 
+  applyRootLinks();
   setupMobileNavigation();
 
   document.querySelectorAll("[data-year]").forEach((element) => {
