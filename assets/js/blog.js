@@ -26,7 +26,7 @@ async function loadBlogPost() {
       return `<p>${paragraph}</p>`;
     }).join("")}`
   ).join("") +
-  `<div class="article-end"><strong>Have an idea taking shape?</strong><p><a href="#" data-root-link="service.html#contact">Let’s talk about what it could become →</a></p></div>`;
+  `<div class="article-end"><strong>Have an idea taking shape?</strong><p><a href="#" data-root-link="pages/services.html#contact">Let’s talk about what it could become →</a></p></div>`;
 
   document.querySelectorAll("[data-root-link]").forEach((link) => {
     link.setAttribute("href", `${root}${link.dataset.rootLink}`);
