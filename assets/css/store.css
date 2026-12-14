@@ -278,7 +278,7 @@ img { display: block; width: 100%; }
   .service-strip span { padding: 6px 4px; font-size: 10px; white-space: normal; line-height: 1.3; }
   .service-strip span:nth-child(3) { border-left: 0; }
   .service-strip span:nth-child(n+3) { border-top: 1px solid #d5d5d5; }
-  .hero-banner { min-height: 300px; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; }
+  .hero-banner { min-height: 300px; grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
   .hero-photo { height: 230px; }
   .hero-photo-right { display: none; }
   .hero-message { min-height: 230px; padding: 14px; }
