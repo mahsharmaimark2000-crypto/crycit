@@ -192,6 +192,7 @@ img { display: block; width: 100%; }
 }
 .gallery-dots ul.slick-dots li {
     font-size: 22px;
+      cursor: pointer;
 }
 .gallery-dots span { width: 5px; height: 5px; border-radius: 50%; background: #ccc; }
 .gallery-dots span.is-active { background: #111; }
