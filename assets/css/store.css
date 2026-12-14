@@ -385,7 +385,7 @@ img { display: block; width: 100%; }
 .product-detail { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr); gap: clamp(35px, 6vw, 90px); align-items: start; max-width: 1400px; margin: 0 auto 100px; }
 .product-gallery { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .product-gallery-main { position: relative; min-height: 480px; overflow: hidden; background: #f5e8e1; }
-.product-gallery-main img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; }
+.product-gallery-main img { width: 100%;  height: 480px; object-fit: cover; }
 .product-thumbnails { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .product-thumbnail { padding: 0; border: 1px solid transparent; background: #f5f5f5; cursor: pointer; }
 .product-thumbnail.is-active { border-color: #111; }
