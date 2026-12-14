@@ -2,7 +2,8 @@ const products = [
   {
     id: "striped-midi-dress",
     name: "Striped Midi Dress with Tie Detail",
-    category: "Clothing",
+    category: "Dresses",
+    collection: "Summer Edit",
     image: "photo-1525507119028-ed4c629a60a3",
     price: 58,
     oldPrice: 72,
@@ -13,6 +14,7 @@ const products = [
     id: "white-linen-blouse",
     name: "Women's White Linen Blouse",
     category: "Clothing",
+    collection: "Essentials",
     image: "photo-1487222477894-8943e31ef7b2",
     price: 42,
     oldPrice: 0,
@@ -23,6 +25,7 @@ const products = [
     id: "blue-check-shirt",
     name: "Blue Check Relaxed Cotton Shirt",
     category: "Clothing",
+    collection: "Summer Edit",
     image: "photo-1598554747436-c9293d6a588f",
     price: 49,
     oldPrice: 0,
@@ -33,6 +36,7 @@ const products = [
     id: "printed-crop-top",
     name: "Printed Cotton Crop Top",
     category: "Clothing",
+    collection: "Summer Edit",
     image: "photo-1503342217505-b0a15ec3261c",
     price: 32,
     oldPrice: 39,
@@ -43,6 +47,7 @@ const products = [
     id: "soft-knit-cardigan",
     name: "Soft Knit Cardigan in Cream",
     category: "Clothing",
+    collection: "Essentials",
     image: "photo-1434389677669-e08b4cac3105",
     price: 64,
     oldPrice: 0,
@@ -53,6 +58,7 @@ const products = [
     id: "woven-crossbody-bag",
     name: "Woven Crossbody Summer Bag",
     category: "Accessories",
+    collection: "Summer Edit",
     image: "photo-1584917865442-de89df76afd3",
     price: 45,
     oldPrice: 55,
@@ -63,6 +69,7 @@ const products = [
     id: "gold-hoop-earrings",
     name: "Everyday Gold Hoop Earrings",
     category: "Accessories",
+    collection: "Essentials",
     image: "photo-1535632066927-ab7c9ab60908",
     price: 24,
     oldPrice: 0,
@@ -73,6 +80,7 @@ const products = [
     id: "classic-sunglasses",
     name: "Classic Tortoise Sunglasses",
     category: "Accessories",
+    collection: "Essentials",
     image: "photo-1511499767150-a48a237f0083",
     price: 29,
     oldPrice: 35,
@@ -83,6 +91,7 @@ const products = [
     id: "weekend-tote",
     name: "The Weekend Canvas Tote",
     category: "Accessories",
+    collection: "Summer Edit",
     image: "photo-1544816155-12df9643f363",
     price: 36,
     oldPrice: 0,
@@ -92,12 +101,46 @@ const products = [
   {
     id: "summer-sandals",
     name: "Strappy Summer Sandals",
-    category: "Accessories",
+    category: "Shoes",
+    collection: "Summer Edit",
     image: "photo-1543163521-1bf539c55dd2",
     price: 54,
     oldPrice: 68,
     badge: "SALE",
     brand: "Ella Shoes",
+  },
+  {
+    id: "rose-tint-lipstick",
+    name: "Rose Tint Satin Lipstick",
+    category: "Beauty",
+    collection: "Beauty Edit",
+    image: "photo-1586495777744-4413f21062fa",
+    price: 22,
+    oldPrice: 0,
+    badge: "NEW",
+    brand: "Ella Beauty",
+  },
+  {
+    id: "soft-glow-palette",
+    name: "Soft Glow Face Palette",
+    category: "Beauty",
+    collection: "Beauty Edit",
+    image: "photo-1596462502278-27bfdc403348",
+    price: 34,
+    oldPrice: 40,
+    badge: "SALE",
+    brand: "Ella Beauty",
+  },
+  {
+    id: "daily-skin-serum",
+    name: "Daily Skin Glow Serum",
+    category: "Beauty",
+    collection: "Beauty Edit",
+    image: "photo-1608248543803-ba4f8c70ae0b",
+    price: 39,
+    oldPrice: 0,
+    badge: "BESTSELLER",
+    brand: "Ella Beauty",
   },
 ];
 
@@ -152,6 +195,13 @@ let activeFilter = new URLSearchParams(window.location.search).get("category") |
 let searchTerm = new URLSearchParams(window.location.search).get("q")?.trim().toLowerCase() || "";
 let toastTimeout;
 
+function matchesCategory(product) {
+  if (activeFilter === "All") return true;
+  if (activeFilter === "Sale") return Boolean(product.oldPrice);
+  if (activeFilter === "Collections") return product.collection === "Summer Edit";
+  return product.category === activeFilter;
+}
+
 function productCard(product) {
   const badge = product.badge
     ? `<span class="product-badge">${product.badge}</span>`
@@ -183,14 +233,12 @@ function productCard(product) {
 
 function renderProducts() {
   let matches = products.filter((product) => {
-    const matchesCategory =
-      activeFilter === "All" || product.category === activeFilter;
     const matchesSearch =
       !searchTerm ||
       `${product.name} ${product.category} ${product.brand}`
         .toLowerCase()
         .includes(searchTerm);
-    return matchesCategory && matchesSearch;
+    return matchesCategory(product) && matchesSearch;
   });
   const newGrid = document.querySelector("#new-products");
   const featuredGrid = document.querySelector("#featured-grid");
@@ -200,18 +248,8 @@ function renderProducts() {
 
   if (newGrid) newGrid.innerHTML = matches.length ? matches.map(productCard).join("") : emptyMessage;
   if (featuredGrid) {
-    const featuredProducts = products.filter((product) => {
-      const matchesCategory =
-        activeFilter === "All" || product.category === activeFilter;
-      const matchesSearch =
-        !searchTerm ||
-        `${product.name} ${product.category} ${product.brand}`
-          .toLowerCase()
-          .includes(searchTerm);
-      return matchesCategory && matchesSearch;
-    });
-    featuredGrid.innerHTML = featuredProducts.length
-      ? featuredProducts.slice(0, 5).map(productCard).join("")
+    featuredGrid.innerHTML = matches.length
+      ? matches.slice(0, 5).map(productCard).join("")
       : emptyMessage;
   }
   if (collectionGrid) {
@@ -268,14 +306,22 @@ function renderProductDetail() {
   }
 
   const isWishlisted = wishlist.includes(product.id);
-  const gallery = [
-    product.image,
-    ...products.filter((item) => item.id !== product.id).slice(0, 3).map((item) => item.image),
-  ];
+  const productIndex = products.findIndex((item) => item.id === product.id);
+  const colorImages = {
+    cream: product.image,
+    blue: products[(productIndex + 1) % products.length].image,
+    black: products[(productIndex + 2) % products.length].image,
+  };
+  const gallery = [...new Set([
+    colorImages.cream,
+    colorImages.blue,
+    colorImages.black,
+    ...products.filter((item) => item.id !== product.id).map((item) => item.image),
+  ])].slice(0, 4);
   const price = product.oldPrice
     ? `<span class="sale-price">${money(product.price)}</span> <del>${money(product.oldPrice)}</del>`
     : money(product.price);
-  const sizes = product.category === "Clothing"
+  const sizes = ["Clothing", "Dresses"].includes(product.category)
     ? `<div class="product-option">
         <div class="product-option-label"><span>Size</span><a href="#size-guide">Size guide</a></div>
         <div class="size-options" role="group" aria-label="Choose a size">
@@ -287,11 +333,14 @@ function renderProductDetail() {
   container.innerHTML = `
     <div class="product-gallery">
       <div class="product-gallery-main">
-        <img src="${imageUrl(gallery[0], 1200)}" alt="${product.name}" />
+        <img src="${imageUrl(gallery[0], 1200)}" alt="${product.name}" data-active-image-index="0" />
+        <button class="gallery-arrow gallery-prev" type="button" data-gallery-step="-1" aria-label="Previous product image">‹</button>
+        <button class="gallery-arrow gallery-next" type="button" data-gallery-step="1" aria-label="Next product image">›</button>
+        <span class="gallery-image-count">1 / ${gallery.length}</span>
       </div>
       <div class="product-thumbnails" role="group" aria-label="Product images">
         ${gallery.map((image, index) => `
-          <button class="product-thumbnail${index === 0 ? " is-active" : ""}" type="button" data-gallery-image="${image}" aria-label="View product image ${index + 1}">
+          <button class="product-thumbnail${index === 0 ? " is-active" : ""}" type="button" data-gallery-image="${image}" data-gallery-index="${index}" aria-label="View product image ${index + 1}">
             <img src="${imageUrl(image, 240)}" alt="" loading="lazy" />
           </button>`).join("")}
       </div>
@@ -307,9 +356,9 @@ function renderProductDetail() {
       <div class="product-option">
         <div class="product-option-label"><span>Color</span><span class="selected-color-name">Cream</span></div>
         <div class="color-options" role="group" aria-label="Choose a color">
-          <button class="color-option" type="button" data-color="cream" aria-label="Cream" aria-pressed="true"></button>
-          <button class="color-option" type="button" data-color="blue" aria-label="Blue" aria-pressed="false"></button>
-          <button class="color-option" type="button" data-color="black" aria-label="Black" aria-pressed="false"></button>
+          <button class="color-option" type="button" data-color="cream" data-gallery-image="${colorImages.cream}" aria-label="Cream" aria-pressed="true"></button>
+          <button class="color-option" type="button" data-color="blue" data-gallery-image="${colorImages.blue}" aria-label="Blue" aria-pressed="false"></button>
+          <button class="color-option" type="button" data-color="black" data-gallery-image="${colorImages.black}" aria-label="Black" aria-pressed="false"></button>
         </div>
       </div>
       <div class="product-purchase-row">
@@ -338,6 +387,29 @@ function renderProductDetail() {
       .map(productCard)
       .join("");
   }
+}
+
+function selectGalleryImage(index) {
+  const thumbnails = [...document.querySelectorAll(".product-thumbnail")];
+  if (!thumbnails.length) return;
+  const activeIndex = (index + thumbnails.length) % thumbnails.length;
+  const thumbnail = thumbnails[activeIndex];
+  const mainImage = document.querySelector(".product-gallery-main img");
+  if (!mainImage) return;
+  mainImage.src = imageUrl(thumbnail.dataset.galleryImage, 1200);
+  mainImage.classList.remove("image-unavailable");
+  mainImage.dataset.activeImageIndex = String(activeIndex);
+  thumbnails.forEach((button, buttonIndex) => {
+    button.classList.toggle("is-active", buttonIndex === activeIndex);
+  });
+  const counter = document.querySelector(".gallery-image-count");
+  if (counter) counter.textContent = `${activeIndex + 1} / ${thumbnails.length}`;
+}
+
+function selectGalleryImageBySource(image) {
+  const thumbnail = [...document.querySelectorAll(".product-thumbnail")]
+    .find((button) => button.dataset.galleryImage === image);
+  if (thumbnail) selectGalleryImage(Number(thumbnail.dataset.galleryIndex));
 }
 
 function saveCart() {
@@ -513,10 +585,32 @@ document.addEventListener("DOMContentLoaded", () => {
     categorySelect.value = activeFilter;
   }
   const sortSelect = document.querySelector("#collection-sort");
+  const requestedSort = new URLSearchParams(window.location.search).get("sort");
   if (sortSelect) {
-    const requestedSort = new URLSearchParams(window.location.search).get("sort");
     if ([...sortSelect.options].some((option) => option.value === requestedSort)) {
       sortSelect.value = requestedSort;
+    }
+  }
+  const collectionHeading = document.querySelector("#collection-title");
+  if (collectionHeading) {
+    const title = activeFilter !== "All"
+      ? activeFilter === "Collections"
+        ? "Collections"
+        : activeFilter
+      : requestedSort === "new"
+        ? "New In"
+        : "Shop All";
+    collectionHeading.textContent = title;
+    document.title = `${title} - Ella`;
+    const breadcrumb = document.querySelector("#collection-breadcrumb");
+    if (breadcrumb) breadcrumb.textContent = title;
+    const description = document.querySelector("#collection-description");
+    if (description) {
+      description.textContent = title === "Sale"
+        ? "Discover limited-time offers and save on your favorite Ella styles."
+        : title === "New In"
+          ? "Meet the latest arrivals, fresh from the Ella collection."
+          : `Explore Ella ${title.toLowerCase()} styles, curated for your everyday wardrobe.`;
     }
   }
   const searchInput = document.querySelector("#store-search");
@@ -616,19 +710,21 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       const colorName = document.querySelector(".selected-color-name");
       if (colorName) colorName.textContent = colorOption.getAttribute("aria-label") || colorOption.dataset.color;
+      selectGalleryImageBySource(colorOption.dataset.galleryImage);
       return;
     }
 
     const galleryImage = target.closest("[data-gallery-image]");
     if (galleryImage) {
+      selectGalleryImage(Number(galleryImage.dataset.galleryIndex));
+      return;
+    }
+
+    const galleryStep = target.closest("[data-gallery-step]");
+    if (galleryStep) {
       const mainImage = document.querySelector(".product-gallery-main img");
-      if (mainImage) {
-        mainImage.src = imageUrl(galleryImage.dataset.galleryImage, 1200);
-        mainImage.classList.remove("image-unavailable");
-      }
-      galleryImage.closest(".product-thumbnails")?.querySelectorAll(".product-thumbnail").forEach((button) => {
-        button.classList.toggle("is-active", button === galleryImage);
-      });
+      const currentIndex = Number(mainImage?.dataset.activeImageIndex || 0);
+      selectGalleryImage(currentIndex + Number(galleryStep.dataset.galleryStep));
       return;
     }
 
