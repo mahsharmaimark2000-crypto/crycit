@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore the latest Ella clothing, accessories, and new-season collections." />
+    <title>Shop All - Ella</title>
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/store.css" />
+    <script src="../assets/js/store.js" defer></script>
+  </head>
+  <body class="storefront">
+    <div class="utility-bar"><div class="store-shell utility-inner"><p>Welcome to Ella <span>·</span> New season, new you</p><div class="utility-links"><a href="./index.html#newsletter">Help &amp; contact</a><a href="./index.html#footer">Track my order</a><button type="button" class="currency-button">USD $</button></div></div></div>
+    <header class="store-header">
+      <div class="store-shell header-main">
+        <button class="icon-button mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
+        <a class="store-logo" href="./index.html#top" aria-label="Ella home">ELLA<span>®</span></a>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="./collection.html?sort=new">New in</a><a href="./collection.html?category=Clothing">Clothing</a><a href="./collection.html?category=Clothing">Dresses</a><a href="./collection.html?category=Accessories">Shoes</a><a href="./collection.html?category=Accessories">Accessories</a><a href="./collection.html">Beauty</a><a href="./collection.html">Collections</a><a class="nav-sale" href="./collection.html?sort=sale">Sale</a>
+        </nav>
+        <div class="header-actions">
+          <form class="search-form" role="search"><label class="sr-only" for="store-search">Search products</label><input id="store-search" type="search" placeholder="Search" autocomplete="off" /><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg></button></form>
+          <a class="icon-button wishlist-nav-link" href="./wishlist.html" aria-label="Open wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5.1-8.5 10.1-8.5 10.1S3.5 13.9 3.5 8.8a4.3 4.3 0 0 1 8.5-1.1 4.3 4.3 0 0 1 8.5 1.1Z" /></svg><span class="wishlist-count">0</span></a>
+          <button class="icon-button cart-button" type="button" data-cart-open aria-label="Open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.2 13H3.8L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg><span class="cart-count">0</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="store-shell interior-page collection-page">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span> / </span><span>Shop All</span></nav>
+      <header class="page-heading collection-heading"><p class="eyebrow-label">THE ELLA EDIT</p><h1>Shop All</h1><p>Discover easy-to-love pieces, new arrivals, and everyday favorites curated for your wardrobe.</p></header>
+      <div class="collection-toolbar">
+        <label>Category
+          <select id="collection-category" aria-label="Filter by category">
+            <option value="All">All products</option><option value="Clothing">Clothing</option><option value="Accessories">Accessories</option>
+          </select>
+        </label>
+        <p id="collection-count" aria-live="polite"></p>
+        <label>Sort by
+          <select id="collection-sort" aria-label="Sort products">
+            <option value="featured">Featured</option><option value="new">Newest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="sale">On sale</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid collection-grid" id="collection-grid" aria-live="polite"></div>
+    </main>
+    <footer class="store-footer interior-footer"><div class="store-shell interior-footer-inner"><a class="store-logo" href="./index.html">ELLA<span>®</span></a><p>Style for every day.</p><nav aria-label="Footer"><a href="./collection.html">Shop</a><a href="./wishlist.html">Wishlist</a><a href="./index.html#newsletter">Contact</a></nav><small>© 2026 Ella. All rights reserved.</small></div></footer>
+    <div class="toast-message" role="status" aria-live="polite"></div>
+    <div class="cart-overlay" data-cart-overlay hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+      <div class="cart-drawer-header"><h2>Your Shopping Bag <span class="cart-count">0</span></h2><button type="button" class="icon-button cart-close" data-cart-close aria-label="Close shopping bag">×</button></div>
+      <div class="cart-items"></div><div class="cart-empty">Your bag is empty. Find something you love.</div>
+      <div class="cart-drawer-footer"><p><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></p><small>Shipping and taxes calculated at checkout.</small><button type="button" class="button button-black checkout-button">CHECK OUT</button><button type="button" class="continue-shopping" data-cart-close>Continue shopping</button></div>
+    </aside>
+  </body>
+</html>

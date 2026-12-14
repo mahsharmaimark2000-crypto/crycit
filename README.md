@@ -1,9 +1,9 @@
-# crycit
+# Ella storefront
 
-Crycit's static site is deployed with GitHub Pages.
+Ella's storefront is deployed as a static site with GitHub Pages.
 
-- `index.html` forwards the GitHub Pages root to the homepage in `pages/index.html`.
-- `pages/` contains the homepage, services, about, and journal listing pages.
-- `blog/` contains the eight individual journal posts.
-- `templates/` contains reusable page, header, footer, and article templates.
-- `assets/css/` and `assets/js/` keep shared, service, and blog assets organized.
+- `index.html` forwards the GitHub Pages root to `pages/index.html`.
+- `pages/index.html` is the responsive storefront homepage.
+- `pages/collection.html`, `pages/product.html`, and `pages/wishlist.html` provide the store's shopping flows.
+- `assets/css/store.css` and `assets/js/store.js` contain the storefront styles and interactions.
+- Existing journal pages and templates remain available in `blog/`, `pages/`, and `templates/`.
