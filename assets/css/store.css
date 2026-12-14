@@ -184,13 +184,23 @@ img { display: block; width: 100%; }
 .storefront img.image-unavailable { display: none; }
 .style-gallery a:hover img { transform: scale(1.04); }
 .gallery-video span { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid white; border-radius: 50%; background: rgba(0,0,0,.3); color: white; transform: translate(-50%,-50%); }
-.gallery-dots { display: flex; justify-content: center; gap: 6px; padding: 11px 0 0; }
+.gallery-dots ul.slick-dots {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+}
+.gallery-dots ul.slick-dots li {
+    font-size: 22px;
+}
 .gallery-dots span { width: 5px; height: 5px; border-radius: 50%; background: #ccc; }
 .gallery-dots span.is-active { background: #111; }
 .brand-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; padding-block: 32px; }
 .brand-tags a { padding: 7px 13px; border-radius: 15px; background: #f6f0eb; color: #68615e; font-size: 11px; }
 .brand-tags a:hover { background: #111; color: white; }
-
+.gallery-dots ul.slick-dots button {
+    display: none;
+}
 .newsletter { display: flex; justify-content: space-between; align-items: center; gap: 30px; margin-top: 48px; padding: 34px 5%; background: #faf8f6; }
 .newsletter-kicker { color: #a47d61; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 .newsletter h2 { margin: 6px 0; font: 700 22px/1.25 "Montserrat", var(--sans); }
@@ -567,3 +577,9 @@ img { display: block; width: 100%; }
     opacity: .25;
   }
   .gallery-section .gallery-dots .slick-active button::before { opacity: 1; }
+
+
+.style-gallery.slick-initialized.slick-slider.slick-dotted .slick-track {
+    display: flex;
+    gap: 10px;
+}
