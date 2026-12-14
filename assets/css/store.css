@@ -517,7 +517,7 @@ img { display: block; width: 100%; }
 
 
   /* Keep this AFTER your existing CSS so it overrides the old grid/flex layout */
-  .gallery-section .style-gallery.slick-slider { display: block; margin: 0; }
+  .gallery-section .style-gallery.slick-slider { display: block; margin: 0; overflow: hidden !important; }
   .gallery-section .style-gallery .slick-list { margin: 0 -6px; }
   .gallery-section .style-gallery .slick-slide {
     position: relative;
