@@ -107,6 +107,28 @@ const imageUrl = (image, width = 720) =>
 const money = (amount) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
 
+document.addEventListener(
+  "error",
+  (event) => {
+    if (event.target instanceof HTMLImageElement) {
+      event.target.classList.add("image-unavailable");
+    }
+  },
+  true
+);
+
+function readWishlist() {
+  try {
+    const stored = JSON.parse(localStorage.getItem("ella-wishlist") || "[]");
+    return Array.isArray(stored)
+      ? stored.filter((id) => products.some((product) => product.id === id))
+      : [];
+  } catch (error) {
+    console.error("Could not read the saved wishlist.", error);
+    return [];
+  }
+}
+
 function readCart() {
   try {
     const stored = JSON.parse(localStorage.getItem("ella-cart") || "[]");
@@ -125,8 +147,9 @@ function readCart() {
 }
 
 let cart = readCart();
-let activeFilter = "All";
-let searchTerm = "";
+let wishlist = readWishlist();
+let activeFilter = new URLSearchParams(window.location.search).get("category") || "All";
+let searchTerm = new URLSearchParams(window.location.search).get("q")?.trim().toLowerCase() || "";
 let toastTimeout;
 
 function productCard(product) {
@@ -137,17 +160,21 @@ function productCard(product) {
     ? `<span class="sale-price">${money(product.price)}</span> <del>${money(product.oldPrice)}</del>`
     : money(product.price);
 
+  const isWishlisted = wishlist.includes(product.id);
+
   return `
     <article class="product-card" data-product-id="${product.id}">
       <div class="product-photo">
         ${badge}
-        <button class="wishlist-button" type="button" aria-label="Add ${product.name} to wishlist" aria-pressed="false">♡</button>
-        <img src="${imageUrl(product.image)}" alt="${product.name}" loading="lazy" />
+        <button class="wishlist-button${isWishlisted ? " is-active" : ""}" type="button" data-wishlist-id="${product.id}" aria-label="${isWishlisted ? "Remove" : "Add"} ${product.name} ${isWishlisted ? "from" : "to"} wishlist" aria-pressed="${isWishlisted}">${isWishlisted ? "♥" : "♡"}</button>
+        <a class="product-image-link" href="./product.html?id=${product.id}" aria-label="View ${product.name}">
+          <img src="${imageUrl(product.image)}" alt="${product.name}" loading="lazy" />
+        </a>
         <button class="quick-add" type="button" data-add-to-cart="${product.id}">QUICK ADD</button>
       </div>
       <div class="product-info">
         <span class="product-brand">${product.brand}</span>
-        <h3>${product.name}</h3>
+        <h3><a class="product-title" href="./product.html?id=${product.id}">${product.name}</a></h3>
         <span class="product-rating" aria-label="Rated 5 out of 5 stars">★★★★★</span>
         <div class="product-price">${price}</div>
       </div>
@@ -155,7 +182,7 @@ function productCard(product) {
 }
 
 function renderProducts() {
-  const matches = products.filter((product) => {
+  let matches = products.filter((product) => {
     const matchesCategory =
       activeFilter === "All" || product.category === activeFilter;
     const matchesSearch =
@@ -167,6 +194,7 @@ function renderProducts() {
   });
   const newGrid = document.querySelector("#new-products");
   const featuredGrid = document.querySelector("#featured-grid");
+  const collectionGrid = document.querySelector("#collection-grid");
   const emptyMessage =
     '<p class="no-products">No products match your search. Try another style.</p>';
 
@@ -185,6 +213,130 @@ function renderProducts() {
     featuredGrid.innerHTML = featuredProducts.length
       ? featuredProducts.slice(0, 5).map(productCard).join("")
       : emptyMessage;
+  }
+  if (collectionGrid) {
+    const sort = document.querySelector("#collection-sort")?.value || "featured";
+    matches = [...matches];
+    if (sort === "price-low") matches.sort((a, b) => a.price - b.price);
+    if (sort === "price-high") matches.sort((a, b) => b.price - a.price);
+    if (sort === "new") matches.sort((a, b) => Number(b.badge === "NEW") - Number(a.badge === "NEW"));
+    if (sort === "sale") matches.sort((a, b) => Number(Boolean(b.oldPrice)) - Number(Boolean(a.oldPrice)));
+    collectionGrid.innerHTML = matches.length
+      ? matches.map(productCard).join("")
+      : emptyMessage;
+    const count = document.querySelector("#collection-count");
+    if (count) count.textContent = `${matches.length} ${matches.length === 1 ? "style" : "styles"}`;
+  }
+}
+
+function renderWishlist() {
+  const count = wishlist.length;
+  document.querySelectorAll(".wishlist-count").forEach((element) => {
+    element.textContent = String(count);
+  });
+  const grid = document.querySelector("#wishlist-grid");
+  if (!grid) return;
+  const savedProducts = wishlist
+    .map((id) => products.find((product) => product.id === id))
+    .filter(Boolean);
+  const emptyState = document.querySelector("#wishlist-empty");
+  const countLabel = document.querySelector("#wishlist-count-label");
+  if (emptyState) emptyState.hidden = savedProducts.length > 0;
+  if (countLabel) {
+    countLabel.textContent = `${savedProducts.length} ${savedProducts.length === 1 ? "saved item" : "saved items"}`;
+  }
+  grid.innerHTML = savedProducts.map(productCard).join("");
+}
+
+function renderProductDetail() {
+  const container = document.querySelector("#product-detail");
+  if (!container) return;
+  const productId = new URLSearchParams(window.location.search).get("id");
+  const product = products.find((item) => item.id === productId);
+  const breadcrumb = document.querySelector("#product-breadcrumb");
+  const related = document.querySelector("#related-products");
+
+  if (!product) {
+    container.innerHTML = `
+      <div class="product-not-found">
+        <h1>We couldn’t find that style</h1>
+        <p>Browse our collection to find your next favorite.</p>
+        <a class="button button-black" href="./collection.html">SHOP ALL</a>
+      </div>`;
+    if (related) related.innerHTML = products.slice(0, 4).map(productCard).join("");
+    return;
+  }
+
+  const isWishlisted = wishlist.includes(product.id);
+  const gallery = [
+    product.image,
+    ...products.filter((item) => item.id !== product.id).slice(0, 3).map((item) => item.image),
+  ];
+  const price = product.oldPrice
+    ? `<span class="sale-price">${money(product.price)}</span> <del>${money(product.oldPrice)}</del>`
+    : money(product.price);
+  const sizes = product.category === "Clothing"
+    ? `<div class="product-option">
+        <div class="product-option-label"><span>Size</span><a href="#size-guide">Size guide</a></div>
+        <div class="size-options" role="group" aria-label="Choose a size">
+          ${["XS", "S", "M", "L", "XL"].map((size) => `<button class="size-option" type="button" data-size-option="${size}" aria-pressed="${size === "M"}">${size}</button>`).join("")}
+        </div>
+      </div>`
+    : "";
+
+  container.innerHTML = `
+    <div class="product-gallery">
+      <div class="product-gallery-main">
+        <img src="${imageUrl(gallery[0], 1200)}" alt="${product.name}" />
+      </div>
+      <div class="product-thumbnails" role="group" aria-label="Product images">
+        ${gallery.map((image, index) => `
+          <button class="product-thumbnail${index === 0 ? " is-active" : ""}" type="button" data-gallery-image="${image}" aria-label="View product image ${index + 1}">
+            <img src="${imageUrl(image, 240)}" alt="" loading="lazy" />
+          </button>`).join("")}
+      </div>
+    </div>
+    <section class="product-information">
+      <span class="product-brand">${product.brand}</span>
+      <h1>${product.name}</h1>
+      <span class="product-rating" aria-label="Rated 5 out of 5 stars">★★★★★</span>
+      <span class="review-count"> (24 reviews)</span>
+      <div class="product-detail-price">${price}</div>
+      <p class="product-description">A fresh take on an everyday favorite. Designed for easy styling, comfortable wear, and all the moments in between.</p>
+      ${sizes}
+      <div class="product-option">
+        <div class="product-option-label"><span>Color</span><span class="selected-color-name">Cream</span></div>
+        <div class="color-options" role="group" aria-label="Choose a color">
+          <button class="color-option" type="button" data-color="cream" aria-label="Cream" aria-pressed="true"></button>
+          <button class="color-option" type="button" data-color="blue" aria-label="Blue" aria-pressed="false"></button>
+          <button class="color-option" type="button" data-color="black" aria-label="Black" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="product-purchase-row">
+        <div class="product-quantity">
+          <button type="button" data-product-quantity="-1" aria-label="Decrease quantity">−</button>
+          <input id="product-quantity" type="number" value="1" min="1" max="10" aria-label="Quantity" />
+          <button type="button" data-product-quantity="1" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="button button-black product-add-button" type="button" data-add-to-cart="${product.id}">ADD TO BAG</button>
+      </div>
+      <button class="wishlist-button product-wishlist${isWishlisted ? " is-active" : ""}" type="button" data-wishlist-id="${product.id}" aria-pressed="${isWishlisted}" aria-label="${isWishlisted ? "Remove from" : "Add to"} wishlist">${isWishlisted ? "♥ SAVED TO WISHLIST" : "♡ ADD TO WISHLIST"}</button>
+      <div class="product-service-notes"><span><b>Free shipping</b>On orders over $99</span><span><b>Easy returns</b>30-day return window</span></div>
+      <div class="product-accordion">
+        <details open><summary>Product details</summary><p>${product.name}. A versatile ${product.category.toLowerCase()} piece from ${product.brand}, made to mix into your everyday wardrobe.</p></details>
+        <details id="size-guide"><summary>Size &amp; fit</summary><p>Designed for a comfortable fit. Choose your usual size, or size up for a more relaxed feel.</p></details>
+        <details><summary>Shipping &amp; returns</summary><p>Free shipping on orders over $99. Returns are accepted within 30 days of delivery.</p></details>
+      </div>
+    </section>`;
+
+  if (breadcrumb) breadcrumb.textContent = product.name;
+  document.title = `${product.name} - Ella`;
+  if (related) {
+    related.innerHTML = products
+      .filter((item) => item.id !== product.id)
+      .slice(0, 4)
+      .map(productCard)
+      .join("");
   }
 }
 
@@ -229,18 +381,22 @@ function renderCart() {
     .map((item) => {
       const product = products.find((candidate) => candidate.id === item.id);
       if (!product) return "";
+      const itemKey = cartItemKey(item);
+      const variant = [item.size && `Size: ${item.size}`, item.color && `Color: ${item.color[0].toUpperCase()}${item.color.slice(1)}`]
+        .filter(Boolean)
+        .join(" · ");
       return `
-        <article class="cart-item" data-cart-item="${product.id}">
+        <article class="cart-item" data-cart-item="${itemKey}">
           <img src="${imageUrl(product.image, 180)}" alt="" />
           <div>
             <h3>${product.name}</h3>
-            <p>${product.brand}</p>
+            <p>${variant || product.brand}</p>
             <div class="quantity-control" aria-label="Quantity">
-              <button type="button" data-quantity="-1" data-product="${product.id}" aria-label="Decrease quantity">−</button>
+              <button type="button" data-quantity="-1" data-cart-key="${itemKey}" aria-label="Decrease quantity">−</button>
               <span>${item.quantity}</span>
-              <button type="button" data-quantity="1" data-product="${product.id}" aria-label="Increase quantity">+</button>
+              <button type="button" data-quantity="1" data-cart-key="${itemKey}" aria-label="Increase quantity">+</button>
             </div>
-            <button type="button" class="remove-item" data-remove="${product.id}">Remove</button>
+            <button type="button" class="remove-item" data-remove="${itemKey}">Remove</button>
           </div>
           <span class="cart-item-price">${money(product.price * item.quantity)}</span>
         </article>`;
@@ -253,6 +409,47 @@ function renderCart() {
   if (footer) footer.hidden = cart.length === 0;
   const subtotalElement = document.querySelector(".cart-subtotal");
   if (subtotalElement) subtotalElement.textContent = money(subtotal);
+}
+
+function cartItemKey(item) {
+  return `${item.id}|${item.size || ""}|${item.color || ""}`;
+}
+
+function saveWishlist() {
+  try {
+    localStorage.setItem("ella-wishlist", JSON.stringify(wishlist));
+  } catch (error) {
+    console.error("Could not save the wishlist.", error);
+    showToast("Your wishlist could not be saved on this device.");
+  }
+}
+
+function toggleWishlist(productId) {
+  if (!products.some((product) => product.id === productId)) return;
+  const isSaved = wishlist.includes(productId);
+  wishlist = isSaved
+    ? wishlist.filter((id) => id !== productId)
+    : [...wishlist, productId];
+  saveWishlist();
+
+  document.querySelectorAll(`[data-wishlist-id="${productId}"]`).forEach((button) => {
+    const saved = wishlist.includes(productId);
+    button.setAttribute("aria-pressed", String(saved));
+    button.classList.toggle("is-active", saved);
+    button.textContent = button.classList.contains("product-wishlist")
+      ? saved
+        ? "♥ SAVED TO WISHLIST"
+        : "♡ ADD TO WISHLIST"
+      : saved
+        ? "♥"
+        : "♡";
+    button.setAttribute(
+      "aria-label",
+      `${saved ? "Remove" : "Add"} ${products.find((product) => product.id === productId).name} ${saved ? "from" : "to"} wishlist`
+    );
+  });
+  renderWishlist();
+  showToast(isSaved ? "Removed from your wishlist." : "Added to your wishlist.");
 }
 
 function setCartOpen(isOpen) {
@@ -272,12 +469,20 @@ function setCartOpen(isOpen) {
   }
 }
 
-function addToCart(productId) {
+function addToCart(productId, quantity = 1, options = {}) {
   const product = products.find((item) => item.id === productId);
-  if (!product) return;
-  const existing = cart.find((item) => item.id === productId);
-  if (existing) existing.quantity += 1;
-  else cart.push({ id: productId, quantity: 1 });
+  if (!product) {
+    showToast("That style is no longer available.");
+    return;
+  }
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    showToast("Choose a quantity between 1 and 10.");
+    return;
+  }
+  const variant = { id: productId, size: options.size || "", color: options.color || "" };
+  const existing = cart.find((item) => cartItemKey(item) === cartItemKey(variant));
+  if (existing) existing.quantity += quantity;
+  else cart.push({ ...variant, quantity });
   saveCart();
   renderCart();
   showToast(`${product.name} added to your bag.`);
@@ -299,8 +504,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const categorySelect = document.querySelector("#collection-category");
+  if (categorySelect) {
+    const optionExists = [...categorySelect.options].some(
+      (option) => option.value === activeFilter
+    );
+    if (!optionExists) activeFilter = "All";
+    categorySelect.value = activeFilter;
+  }
+  const sortSelect = document.querySelector("#collection-sort");
+  if (sortSelect) {
+    const requestedSort = new URLSearchParams(window.location.search).get("sort");
+    if ([...sortSelect.options].some((option) => option.value === requestedSort)) {
+      sortSelect.value = requestedSort;
+    }
+  }
+  const searchInput = document.querySelector("#store-search");
+  if (searchInput) searchInput.value = searchTerm;
+
   renderProducts();
   renderCart();
+  renderWishlist();
+  renderProductDetail();
 
   document.querySelectorAll(".filter-chip").forEach((button) => {
     button.addEventListener("click", () => {
@@ -330,17 +555,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  categorySelect?.addEventListener("change", () => {
+    activeFilter = categorySelect.value;
+    renderProducts();
+  });
+  sortSelect?.addEventListener("change", renderProducts);
+
   document.querySelector(".search-form")?.addEventListener("submit", (event) => {
     event.preventDefault();
     searchTerm = document.querySelector("#store-search")?.value.trim().toLowerCase() || "";
     activeFilter = "All";
+    if (categorySelect) categorySelect.value = "All";
     document.querySelectorAll(".filter-chip").forEach((chip) => {
       const isActive = chip.dataset.filter === "All";
       chip.classList.toggle("is-active", isActive);
       chip.setAttribute("aria-pressed", String(isActive));
     });
-    renderProducts();
-    document.querySelector("#new-arrivals")?.scrollIntoView({ behavior: "smooth" });
+    if (document.querySelector("#new-arrivals") || document.querySelector("#collection-grid")) {
+      renderProducts();
+      document.querySelector("#new-arrivals, #collection-grid")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = `./collection.html?q=${encodeURIComponent(searchTerm)}`;
+    }
   });
 
   document.addEventListener("click", (event) => {
@@ -348,28 +584,67 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!(target instanceof Element)) return;
     const addButton = target.closest("[data-add-to-cart]");
     if (addButton) {
-      addToCart(addButton.dataset.addToCart);
+      const detail = addButton.closest(".product-detail");
+      const quantity = detail
+        ? Number(detail.querySelector("#product-quantity")?.value || 1)
+        : 1;
+      const size = detail?.querySelector('[data-size-option][aria-pressed="true"]')?.dataset.sizeOption || "";
+      const color = detail?.querySelector('[data-color][aria-pressed="true"]')?.dataset.color || "";
+      addToCart(addButton.dataset.addToCart, quantity, { size, color });
       return;
     }
 
     const wishlist = target.closest(".wishlist-button");
     if (wishlist) {
-      const isSaved = wishlist.getAttribute("aria-pressed") !== "true";
-      wishlist.setAttribute("aria-pressed", String(isSaved));
-      wishlist.classList.toggle("is-active", isSaved);
-      wishlist.textContent = isSaved ? "♥" : "♡";
-      wishlist.setAttribute(
-        "aria-label",
-        `${isSaved ? "Remove" : "Add"} ${wishlist.closest(".product-card")?.querySelector("h3")?.textContent || "item"} ${isSaved ? "from" : "to"} wishlist`
-      );
-      showToast(isSaved ? "Added to your wishlist." : "Removed from your wishlist.");
+      const productId = wishlist.dataset.wishlistId || wishlist.closest(".product-card")?.dataset.productId;
+      if (productId) toggleWishlist(productId);
+      return;
+    }
+
+    const sizeOption = target.closest("[data-size-option]");
+    if (sizeOption) {
+      sizeOption.closest(".size-options")?.querySelectorAll("[data-size-option]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button === sizeOption));
+      });
+      return;
+    }
+
+    const colorOption = target.closest("[data-color]");
+    if (colorOption) {
+      colorOption.closest(".color-options")?.querySelectorAll("[data-color]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button === colorOption));
+      });
+      const colorName = document.querySelector(".selected-color-name");
+      if (colorName) colorName.textContent = colorOption.getAttribute("aria-label") || colorOption.dataset.color;
+      return;
+    }
+
+    const galleryImage = target.closest("[data-gallery-image]");
+    if (galleryImage) {
+      const mainImage = document.querySelector(".product-gallery-main img");
+      if (mainImage) {
+        mainImage.src = imageUrl(galleryImage.dataset.galleryImage, 1200);
+        mainImage.classList.remove("image-unavailable");
+      }
+      galleryImage.closest(".product-thumbnails")?.querySelectorAll(".product-thumbnail").forEach((button) => {
+        button.classList.toggle("is-active", button === galleryImage);
+      });
+      return;
+    }
+
+    const productQuantityButton = target.closest("[data-product-quantity]");
+    if (productQuantityButton) {
+      const input = document.querySelector("#product-quantity");
+      if (input) {
+        const nextQuantity = Number(input.value) + Number(productQuantityButton.dataset.productQuantity);
+        input.value = String(Math.max(1, Math.min(10, nextQuantity)));
+      }
       return;
     }
 
     const quantityButton = target.closest("[data-quantity]");
     if (quantityButton) {
-      const productId = quantityButton.dataset.product;
-      const item = cart.find((entry) => entry.id === productId);
+      const item = cart.find((entry) => cartItemKey(entry) === quantityButton.dataset.cartKey);
       if (item) {
         item.quantity += Number(quantityButton.dataset.quantity);
         cart = cart.filter((entry) => entry.quantity > 0);
@@ -381,7 +656,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const removeButton = target.closest("[data-remove]");
     if (removeButton) {
-      cart = cart.filter((item) => item.id !== removeButton.dataset.remove);
+      cart = cart.filter((item) => cartItemKey(item) !== removeButton.dataset.remove);
       saveCart();
       renderCart();
       return;
