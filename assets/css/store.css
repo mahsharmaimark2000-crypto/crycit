@@ -179,9 +179,8 @@ img { display: block; width: 100%; }
 .featured-section .product-grid { margin-top: 19px; }
 .featured-section .product-image-link img { aspect-ratio: .78; }
 
-.style-gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; overflow: hidden; }
 .style-gallery a { position: relative; overflow: hidden; background: linear-gradient(135deg, #e8d5c6, #819385); }
-.style-gallery img { aspect-ratio: .83; height: 100%; object-fit: cover; transition: transform .4s; }
+.style-gallery img { width:100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .storefront img.image-unavailable { display: none; }
 .style-gallery a:hover img { transform: scale(1.04); }
 .gallery-video span { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid white; border-radius: 50%; background: rgba(0,0,0,.3); color: white; transform: translate(-50%,-50%); }
