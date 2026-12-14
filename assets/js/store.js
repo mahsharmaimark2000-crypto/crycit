@@ -430,6 +430,18 @@ function showToast(message) {
   toastTimeout = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
 }
 
+async function loadStoreFooter() {
+  const mount = document.querySelector("[data-store-footer]");
+  if (!mount) return;
+
+  const response = await fetch("../templates/store-footer.html");
+  if (!response.ok) throw new Error("Could not load the Ella storefront footer.");
+  mount.innerHTML = await response.text();
+  mount.querySelectorAll("[data-store-year]").forEach((element) => {
+    element.textContent = String(new Date().getFullYear());
+  });
+}
+
 function renderCart() {
   const count = cart.reduce((total, item) => total + item.quantity, 0);
   document.querySelectorAll(".cart-count").forEach((element) => {
@@ -561,6 +573,8 @@ function addToCart(productId, quantity = 1, options = {}) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  loadStoreFooter().catch((error) => console.error(error));
+
   const menuToggle = document.querySelector(".mobile-menu-toggle");
   const nav = document.querySelector(".primary-nav");
   menuToggle?.addEventListener("click", () => {
