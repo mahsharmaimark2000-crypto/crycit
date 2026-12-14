@@ -3,193 +3,313 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      document.addEventListener(
+        "error",
+        (event) => {
+          if (event.target instanceof HTMLImageElement) {
+            event.target.classList.add("image-unavailable");
+          }
+        },
+        true
+      );
+    </script>
     <meta
       name="description"
-      content="Crycit creates thoughtful digital products for ambitious teams."
+      content="Discover new-season fashion, everyday essentials, and standout styles at Ella."
     />
-    <title>Crycit - Digital products built differently</title>
+    <meta name="theme-color" content="#111111" />
+    <title>Ella - Style for every day</title>
     <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/service.css" />
+    <link rel="stylesheet" href="../assets/css/store.css" />
+    <script src="../assets/js/store.js" defer></script>
   </head>
-  <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-
-    <div id="site-header"></div>
-
-    <main>
-      <section class="hero shell">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Independent digital studio</p>
-          <h1>We build digital <em>experiences</em> that move people.</h1>
-          <p class="hero-description">
-            Strategy, design, and technology for brands ready to turn ambitious
-            ideas into meaningful products.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact">
-              Build with us
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a class="text-link" href="#work">Explore our work <span aria-hidden="true">→</span></a>
-          </div>
+  <body class="storefront">
+    <div class="utility-bar">
+      <div class="store-shell utility-inner">
+        <p>Welcome to Ella <span>·</span> New season, new you</p>
+        <div class="utility-links">
+          <a href="#newsletter">Help &amp; contact</a>
+          <a href="#footer">Track my order</a>
+          <button type="button" class="currency-button" aria-label="Currency, US dollars">USD $</button>
         </div>
+      </div>
+    </div>
 
-        <div class="hero-art" aria-label="Abstract product interface illustration">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="glow"></div>
-          <div class="product-card">
-            <div class="card-top">
-              <div class="mini-brand">
-                <span></span>
-              </div>
-              <div class="status">Live</div>
-            </div>
-            <div class="metric">
-              <p>Growth score</p>
-              <strong>94<span>.8</span></strong>
-            </div>
-            <div class="chart">
-              <svg viewBox="0 0 400 150" role="img" aria-label="Upward growth chart">
-                <defs>
-                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#b7ff4a" stop-opacity=".28" />
-                    <stop offset="100%" stop-color="#b7ff4a" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                <path
-                  class="chart-area"
-                  d="M0 128 C35 122, 48 92, 82 98 S130 132, 164 92 S212 68, 246 78 S302 42, 330 48 S370 18, 400 26 L400 150 L0 150 Z"
-                  fill="url(#chartFill)"
-                />
-                <path
-                  class="chart-line"
-                  d="M0 128 C35 122, 48 92, 82 98 S130 132, 164 92 S212 68, 246 78 S302 42, 330 48 S370 18, 400 26"
-                  fill="none"
-                  stroke="#b7ff4a"
-                  stroke-width="4"
-                  stroke-linecap="round"
-                />
-                <circle cx="400" cy="26" r="7" fill="#b7ff4a" />
-                <circle cx="400" cy="26" r="14" fill="none" stroke="#b7ff4a" stroke-opacity=".25" />
-              </svg>
-            </div>
-            <div class="card-footer">
-              <div>
-                <small>Audience</small>
-                <b>128k</b>
-              </div>
-              <div>
-                <small>Conversion</small>
-                <b>+18%</b>
-              </div>
-              <div class="avatars" aria-label="Team members">
-                <span>A</span><span>M</span><span>J</span>
-              </div>
-            </div>
-          </div>
-          <div class="float-pill pill-one"><span></span> 24 projects launched</div>
-          <div class="float-pill pill-two"><b>+42%</b> average growth</div>
+    <header class="store-header">
+      <div class="store-shell header-main">
+        <button class="icon-button mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+        <a class="store-logo" href="#top" aria-label="Ella home">ELLA<span>®</span></a>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#new-arrivals">New in</a>
+          <a href="#categories">Clothing</a>
+          <a href="#brand-love">Dresses</a>
+          <a href="#trending">Shoes</a>
+          <a href="#featured-products">Accessories</a>
+          <a href="#brand-love">Beauty</a>
+          <a href="#trending">Collections</a>
+          <a class="nav-sale" href="#sale">Sale</a>
+        </nav>
+        <div class="header-actions">
+          <form class="search-form" role="search">
+            <label class="sr-only" for="store-search">Search products</label>
+            <input id="store-search" type="search" placeholder="Search" autocomplete="off" />
+            <button type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+            </button>
+          </form>
+          <button class="icon-button account-button" type="button" aria-label="Account" title="Account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M4.5 21c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2" /></svg>
+          </button>
+          <button class="icon-button cart-button" type="button" data-cart-open aria-label="Open shopping bag, 0 items">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.2 13H3.8L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+            <span class="cart-count" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="promises store-shell" aria-label="Store benefits">
+        <div class="promise-feature">
+          <strong>FREE SHIPPING OVER $99*</strong>
+          <span>Plus, today only, free shipping on your first order</span>
+        </div>
+        <div class="promise-feature">
+          <strong>AMAZING VALUE EVERY DAY</strong>
+          <span>New styles and fresh finds just for you</span>
         </div>
       </section>
+      <div class="service-strip store-shell" aria-label="Shopping services">
+        <span><b aria-hidden="true">♧</b> FREE GIFT WRAPPING</span>
+        <span><b aria-hidden="true">↻</b> EASY &amp; FREE RETURNS</span>
+        <span><b aria-hidden="true">♙</b> STUDENT DISCOUNT</span>
+        <span><b aria-hidden="true">♧</b> 100% SECURE SHOPPING</span>
+      </div>
 
-      <section class="trust shell" aria-label="Selected clients">
-        <p>Trusted by teams building what’s next</p>
-        <div class="logo-row">
-          <span>Northstar</span>
-          <span><b>◈</b> Vertex</span>
-          <span>MONO</span>
-          <span><b>///</b> Parallel</span>
-          <span>Altitude</span>
-        </div>
-      </section>
-
-      <section class="services shell" id="services">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> What we do</p>
-          <h2>From first thought to <em>final form.</em></h2>
-        </div>
-        <div class="service-grid">
-          <article>
-            <div class="service-number">01</div>
-            <div class="service-icon">✦</div>
-            <h3>Strategy & Direction</h3>
-            <p>Clear positioning and practical roadmaps that turn uncertainty into momentum.</p>
-          </article>
-          <article>
-            <div class="service-number">02</div>
-            <div class="service-icon">◫</div>
-            <h3>Brand & Experience</h3>
-            <p>Distinctive identities and intuitive interfaces designed around real human needs.</p>
-          </article>
-          <article>
-            <div class="service-number">03</div>
-            <div class="service-icon">⌁</div>
-            <h3>Product Engineering</h3>
-            <p>Fast, resilient digital products built with modern tools and scalable foundations.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="featured shell" id="work">
-        <div class="featured-copy">
-          <p class="eyebrow"><span></span> Featured work</p>
-          <h2>Designed for impact, <em>built for scale.</em></h2>
-          <p>We partner with ambitious teams to create digital products that earn attention and deliver lasting value.</p>
-          <a class="text-link" href="#contact">View all projects <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="project-card">
-          <div class="project-visual">
-            <div class="phone phone-back">
-              <div class="phone-screen">
-                <span class="screen-label">Your balance</span>
-                <strong>$18,240</strong>
-                <div class="screen-bars"><i></i><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-            <div class="phone phone-front">
-              <div class="phone-screen">
-                <div class="screen-nav"><span>Overview</span><b>•••</b></div>
-                <span class="screen-label">Monthly revenue</span>
-                <strong>$42.8k</strong>
-                <svg viewBox="0 0 220 90" aria-hidden="true">
-                  <path d="M0 74 C35 68, 38 45, 70 52 S112 73, 142 38 S185 32, 220 10" fill="none" stroke="#15171a" stroke-width="5" stroke-linecap="round"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="project-meta">
-            <div>
-              <p>Fintech platform</p>
-              <h3>North Capital</h3>
-            </div>
-            <a href="#contact" aria-label="View North Capital project">↗</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta shell" id="contact">
-        <div>
-          <p class="eyebrow"><span></span> Have a project in mind?</p>
-          <h2>Let’s make something <em>remarkable.</em></h2>
-        </div>
-        <a class="button button-light" href="mailto:hello@crycit.com">
-          hello@crycit.com
-          <span aria-hidden="true">↗</span>
+      <section class="hero-banner store-shell" aria-label="Summer style collection">
+        <a class="hero-photo hero-photo-left image-link" href="#new-arrivals" aria-label="Shop summer looks">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Model wearing a bright summer outfit" fetchpriority="high" />
         </a>
+        <div class="hero-message">
+          <span class="eyebrow-light">Your True Style</span>
+          <h1>INSTILEY</h1>
+          <p>Fresh pieces, beautiful details, and the styles you’ll reach for all season long.</p>
+          <div class="hero-buttons">
+            <a class="button button-outline" href="#new-arrivals">SHOP WOMEN</a>
+            <a class="button button-outline" href="#categories">SHOP MEN</a>
+          </div>
+        </div>
+        <a class="hero-photo hero-photo-right image-link" href="#new-arrivals" aria-label="Discover the new collection">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Model in a relaxed neutral summer outfit" />
+        </a>
+      </section>
+
+      <section class="deal-row store-shell" aria-label="Limited-time offers">
+        <a class="deal" href="#featured-products">
+          <strong>GET 10% OFF</strong><span>ON ORDERS OVER $49*</span>
+        </a>
+        <a class="deal" href="#featured-products">
+          <strong>GET 20% OFF</strong><span>ON ORDERS OVER $99*</span>
+        </a>
+        <a class="deal" href="#featured-products">
+          <strong>GET 30% OFF</strong><span>ON ORDERS OVER $149*</span>
+        </a>
+        <a class="button button-black deal-button" href="#sale">SHOP DISCOUNT</a>
+      </section>
+
+      <section class="store-shell category-section" id="categories">
+        <h2 class="section-title">Top Categories</h2>
+        <div class="category-grid">
+          <a href="#featured-products" data-category-link="Accessories"><span class="category-icon">♧</span>Activewear</a>
+          <a href="#featured-products" data-category-link="Clothing"><span class="category-icon">♙</span>Coats</a>
+          <a href="#featured-products" data-category-link="Clothing"><span class="category-icon">♧</span>Coats &amp; Jackets</a>
+          <a href="#featured-products" data-category-link="Clothing"><span class="category-icon">♧</span>Dresses</a>
+          <a href="#featured-products" data-category-link="Accessories"><span class="category-icon">♙</span>Hoodies</a>
+          <a href="#featured-products" data-category-link="Clothing"><span class="category-icon">♧</span>Jeans</a>
+          <a href="#featured-products" data-category-link="Clothing"><span class="category-icon">♧</span>Shirts &amp; Tops</a>
+          <a href="#featured-products" data-category-link="Clothing"><span class="category-icon">♙</span>Jumpsuits &amp; Playsuits</a>
+          <a href="#featured-products" data-category-link="Accessories"><span class="category-icon">♧</span>Lingerie</a>
+          <a href="#featured-products" data-category-link="Accessories"><span class="category-icon">♙</span>Blouses &amp; Shirts</a>
+        </div>
+      </section>
+
+      <section class="store-shell campaign-section" id="must-have">
+        <h2 class="section-title">#MUST Have</h2>
+        <div class="campaign-grid campaign-pink">
+          <article class="campaign-copy campaign-circle">
+            <span>New Arrivals</span>
+            <h2>#MILANCE</h2>
+            <p>Find your new favorite pieces and make every day a little more beautiful.</p>
+            <a class="button button-black" href="#new-arrivals">SHOP THE LOOK</a>
+          </article>
+          <a class="campaign-image" href="#new-arrivals" aria-label="Shop the new fashion collection">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Fashion model wearing a textured spring outfit" loading="lazy" />
+          </a>
+        </div>
+      </section>
+
+      <section class="store-shell sale-banner" id="sale">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="Delicate jewelry styled for a special occasion" loading="lazy" />
+        <div class="sale-copy">
+          <span>SPECIAL OFFER</span>
+          <p>SALE UP TO</p>
+          <strong>50<small>%</small><em>off</em></strong>
+          <a class="button button-black" href="#featured-products">SHOP NOW</a>
+        </div>
+      </section>
+
+      <section class="store-shell campaign-section" id="brand-love">
+        <h2 class="section-title">Brand We Love</h2>
+        <div class="campaign-grid campaign-beauty">
+          <a class="beauty-image beauty-image-one" href="#featured-products" aria-label="Shop beauty and accessories">
+            <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Makeup and beauty essentials" loading="lazy" />
+          </a>
+          <div class="beauty-copy">
+            <span>New collection</span>
+            <h2>AMBER.</h2>
+            <p>Everyday favorites for your own kind of beautiful.</p>
+            <a class="button button-light" href="#featured-products">SHOP AMBER</a>
+            <span class="beauty-sticker">Feel<br />beautiful</span>
+          </div>
+          <a class="beauty-image beauty-image-two" href="#featured-products" aria-label="Explore the beauty collection">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Colorful beauty products and makeup" loading="lazy" />
+          </a>
+        </div>
+      </section>
+
+      <section class="store-shell beach-banner">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="Summer fashion collection in a tropical setting" loading="lazy" />
+        <div class="beach-side">
+          <span>THE SUMMER EDIT</span>
+          <strong>BEACH TIME</strong>
+          <a class="button button-light" href="#new-arrivals">SHOP BEACH DRESSES</a>
+        </div>
+        <div class="beach-copy">
+          <span>Summer collection</span>
+          <h2>Belle Dolls</h2>
+          <p>Easy, breezy pieces made for sunshine, salty hair, and long days outside.</p>
+          <a class="button button-aqua" href="#new-arrivals">SHOP THE LOOK</a>
+        </div>
+      </section>
+
+      <section class="store-shell arrivals-section" id="new-arrivals">
+        <div class="arrivals-banner">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="New season looks ready for a day out" loading="lazy" />
+          <div class="arrivals-copy">
+            <span>1000+ styles to explore</span>
+            <h2>NEW<br />ARRIVALS</h2>
+            <p>Thousand of items. A style for you.</p>
+            <a class="button button-black" href="#featured-products">SHOP NOW</a>
+          </div>
+        </div>
+        <div class="product-tabs" role="group" aria-label="Filter products by category">
+          <button class="filter-chip is-active" type="button" data-filter="All" aria-pressed="true">Shop All</button>
+          <button class="filter-chip" type="button" data-filter="Accessories" aria-pressed="false">Accessories</button>
+          <button class="filter-chip" type="button" data-filter="Clothing" aria-pressed="false">Bestsellers</button>
+          <button class="filter-chip" type="button" data-filter="Clothing" aria-pressed="false">Coats &amp; Jackets</button>
+          <button class="filter-chip" type="button" data-filter="Clothing" aria-pressed="false">Jeans</button>
+        </div>
+        <div class="product-grid product-grid-new" id="new-products" aria-live="polite"></div>
+      </section>
+
+      <section class="store-shell trends-section" id="trending">
+        <h2 class="section-title">#Trend Now</h2>
+        <div class="trend-grid">
+          <a class="trend-tile trend-shoes" href="#featured-products">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="New season shoes" loading="lazy" />
+            <span>NEW IN</span><strong>SHOES &amp;<br />BOOTS</strong>
+          </a>
+          <a class="trend-tile trend-editors" href="#featured-products">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Editor-selected accessories" loading="lazy" />
+            <span>MUST HAVE</span><strong>EDITOR’S<br />PICKS</strong>
+          </a>
+          <a class="trend-tile trend-jeans" href="#featured-products">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Latest denim and jeans" loading="lazy" />
+            <span>NEW IN</span><strong>TOPS &amp;<br />JEANS</strong>
+          </a>
+        </div>
+      </section>
+
+      <section class="store-shell featured-section" id="featured-products">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid product-grid-featured" id="featured-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="store-shell gallery-section">
+        <h2 class="section-title">#Style Gallery</h2>
+        <div class="style-gallery" aria-label="Ella style gallery">
+          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Ella customer style inspiration" loading="lazy" /></a>
+          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Relaxed summer fashion inspiration" loading="lazy" /></a>
+          <a class="gallery-video" href="#new-arrivals" aria-label="Shop the featured style"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Featured seasonal look" loading="lazy" /><span aria-hidden="true">▶</span></a>
+          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Ella customer wearing a new-season look" loading="lazy" /></a>
+          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Summer outfit inspiration" loading="lazy" /></a>
+        </div>
+        <div class="gallery-dots" aria-hidden="true"><span></span><span></span><span class="is-active"></span><span></span><span></span></div>
+      </section>
+
+      <section class="store-shell brand-tags" aria-label="Shop by brand">
+        <a href="#featured-products">Cameo</a><a href="#featured-products">Suki</a><a href="#featured-products">Milancel</a><a href="#featured-products">Bliss</a><a href="#featured-products">Glamour</a><a href="#featured-products">Monopol</a><a href="#featured-products">Valeria</a><a href="#featured-products">Savanna</a><a href="#featured-products">Corgi</a>
+      </section>
+
+      <section class="newsletter store-shell" id="newsletter">
+        <div>
+          <span class="newsletter-kicker">A little note from Ella</span>
+          <h2>Good style, straight to your inbox.</h2>
+          <p>Sign up for new arrivals, special offers, and 10% off your first order.</p>
+        </div>
+        <form class="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="Enter your email address" required />
+          <button class="button button-black" type="submit">SUBSCRIBE</button>
+          <p class="form-message" aria-live="polite"></p>
+        </form>
       </section>
     </main>
 
-    <div id="site-footer"></div>
+    <footer class="store-footer" id="footer">
+      <div class="store-shell footer-grid">
+        <div class="footer-brand">
+          <a class="store-logo" href="#top">ELLA<span>®</span></a>
+          <p>65 Pacific Street<br />San Francisco, CA 94111<br />United States</p>
+          <a href="mailto:hello@ella.example">✉ &nbsp; hello@ella.example</a>
+          <a href="tel:+14155550199">☎ &nbsp; +1 (415) 555-0199</a>
+        </div>
+        <div class="footer-column"><h2>Shop</h2><a href="#new-arrivals">New In</a><a href="#categories">Clothing</a><a href="#categories">Shoes &amp; Accessories</a><a href="#featured-products">Bags &amp; Purses</a><a href="#sale">Top 10</a><a href="#sale">Special Offers</a><a href="#trending">Lookbook</a></div>
+        <div class="footer-column"><h2>Information</h2><a href="#footer">About</a><a href="#footer">Customer Service</a><a href="#footer">Reward Program</a><a href="#footer">Shipping &amp; Returns</a><a href="#footer">Privacy Policy</a><a href="#footer">Terms &amp; Conditions</a><a href="#footer">Blog</a></div>
+        <div class="footer-column"><h2>Customer Service</h2><a href="#newsletter">Search Terms</a><a href="#newsletter">Help &amp; FAQs</a><a href="#newsletter">Orders and Returns</a><a href="#newsletter">Contact Us</a><a href="#newsletter">Terms of Service</a><a href="#newsletter">Privacy Policy</a><a href="#newsletter">Store Locations</a></div>
+        <div class="footer-social">
+          <h2>Follow Us</h2>
+          <div class="social-links"><a href="https://www.instagram.com/" aria-label="Instagram">ig</a><a href="https://www.facebook.com/" aria-label="Facebook">f</a><a href="https://www.pinterest.com/" aria-label="Pinterest">p</a><a href="https://www.youtube.com/" aria-label="YouTube">▶</a></div>
+          <h2>Newsletter Sign Up</h2><p>Sign up for exclusive offers, new arrivals, and style updates.</p><a class="footer-signup" href="#newsletter">JOIN OUR NEWSLETTER <span>→</span></a>
+        </div>
+      </div>
+      <div class="store-shell footer-bottom"><span>© 2026 Ella. All rights reserved.</span><span>Privacy · Terms · Shipping</span><span class="payment-types">VISA &nbsp; MC &nbsp; AMEX &nbsp; PAYPAL</span></div>
+    </footer>
 
-    <script src="../assets/js/site.js" defer></script>
+    <div class="toast-message" role="status" aria-live="polite"></div>
+    <div class="cart-overlay" data-cart-overlay hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+      <div class="cart-drawer-header">
+        <h2>Your Shopping Bag <span class="cart-count">0</span></h2>
+        <button type="button" class="icon-button cart-close" data-cart-close aria-label="Close shopping bag">×</button>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-empty">Your bag is empty. Find something you love.</div>
+      <div class="cart-drawer-footer">
+        <p><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></p>
+        <small>Shipping and taxes calculated at checkout.</small>
+        <button type="button" class="button button-black checkout-button">CHECK OUT</button>
+        <button type="button" class="continue-shopping" data-cart-close>Continue shopping</button>
+      </div>
+    </aside>
   </body>
 </html>
