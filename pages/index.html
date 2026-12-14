@@ -248,17 +248,44 @@
         <div class="product-grid product-grid-featured" id="featured-grid" aria-live="polite"></div>
       </section>
 
-      <section class="store-shell gallery-section">
-        <h2 class="section-title">#Style Gallery</h2>
-        <div class="style-gallery" aria-label="Ella style gallery">
-          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Ella customer style inspiration" loading="lazy" /></a>
-          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Relaxed summer fashion inspiration" loading="lazy" /></a>
-          <a class="gallery-video" href="#new-arrivals" aria-label="Shop the featured style"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Featured seasonal look" loading="lazy" /><span aria-hidden="true">▶</span></a>
-          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Ella customer wearing a new-season look" loading="lazy" /></a>
-          <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Summer outfit inspiration" loading="lazy" /></a>
-        </div>
-        <div class="gallery-dots" aria-hidden="true"><span></span><span></span><span class="is-active"></span><span></span><span></span></div>
-      </section>
+  <section class="store-shell gallery-section">
+  <h2 class="section-title">#Style Gallery</h2>
+  <div class="style-gallery" aria-label="Ella style gallery">
+    <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Ella customer style inspiration" loading="lazy" /></a>
+    <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Relaxed summer fashion inspiration" loading="lazy" /></a>
+    <a class="gallery-video" href="#new-arrivals" aria-label="Shop the featured style"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Featured seasonal look" loading="lazy" /><span aria-hidden="true">▶</span></a>
+    <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Ella customer wearing a new-season look" loading="lazy" /></a>
+    <a href="#new-arrivals"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=600&amp;q=85" alt="Summer outfit inspiration" loading="lazy" /></a>
+  </div>
+  <!-- Slick fills this with clickable dots -->
+  <div class="gallery-dots"></div>
+</section>
+
+<!-- 3. Scripts: put before </body>. Skip jQuery if your page already loads it -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+<script>
+  jQuery(function ($) {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    $('.gallery-section .style-gallery').slick({
+      rows: 0,               // use the <a> tags directly as slides
+      slidesToShow: 4,       // must be fewer than the 5 images, or it won't slide
+      slidesToScroll: 1,
+      infinite: true,
+      arrows: false,
+      dots: true,
+      appendDots: $('.gallery-section .gallery-dots'),
+      autoplay: !reduceMotion,
+      autoplaySpeed: 3000,
+      pauseOnHover: true,
+      responsive: [
+        { breakpoint: 992, settings: { slidesToShow: 3 } },
+        { breakpoint: 576, settings: { slidesToShow: 2 } }
+      ]
+    });
+  });
+</script>
 
       <section class="store-shell brand-tags" aria-label="Shop by brand">
         <a href="#featured-products">Cameo</a><a href="#featured-products">Suki</a><a href="#featured-products">Milancel</a><a href="#featured-products">Bliss</a><a href="#featured-products">Glamour</a><a href="#featured-products">Monopol</a><a href="#featured-products">Valeria</a><a href="#featured-products">Savanna</a><a href="#featured-products">Corgi</a>
