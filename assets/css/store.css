@@ -582,5 +582,4 @@ img { display: block; width: 100%; }
 
 .style-gallery.slick-initialized.slick-slider.slick-dotted .slick-track {
     display: flex;
-    gap: 10px;
 }
