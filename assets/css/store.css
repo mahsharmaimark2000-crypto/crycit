@@ -503,3 +503,68 @@ img { display: block; width: 100%; }
 @media (max-width: 760px) {
   .service-strip span { white-space: normal; line-height: 1.25; }
 }
+
+
+
+  /* Keep this AFTER your existing CSS so it overrides the old grid/flex layout */
+  .gallery-section .style-gallery.slick-slider { display: block; margin: 0; }
+  .gallery-section .style-gallery .slick-list { margin: 0 -6px; }
+  .gallery-section .style-gallery .slick-slide {
+    position: relative;
+    display: none;
+    margin: 0 6px;
+    height: auto;
+  }
+  .gallery-section .style-gallery.slick-initialized .slick-slide { display: block; }
+  .gallery-section .style-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  /* Play button on the video slide */
+  .gallery-section .gallery-video span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .9);
+    color: #000;
+  }
+
+  /* Dots */
+  .gallery-section .gallery-dots { display: block; margin-top: 16px; }
+  .gallery-section .gallery-dots .slick-dots {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery-section .gallery-dots button {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0;
+    cursor: pointer;
+  }
+  .gallery-section .gallery-dots button::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: auto;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .25;
+  }
+  .gallery-section .gallery-dots .slick-active button::before { opacity: 1; }
